@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #1565C0;
+  --color-brand-dark: #0D2B6B;
+  --color-brand-accent: #1E90FF;
+  --color-brand-light: #E8F0FE;
+  --color-brand-bg: #F4F7FF;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-muted: #6B7DAA;
+  --color-brand-border: #D0DCF4;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  background-color: #F4F7FF;
+  color: #0D2B6B;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: #1565C0; color: #fff; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F4F7FF; }
+::-webkit-scrollbar-thumb { background: #1565C0; border-radius: 3px; }
+
+.font-display { font-family: "Syne", ui-sans-serif, sans-serif; }
+.section-pad { padding-top: 80px; padding-bottom: 80px; }
+.container-site { max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
+.shadow-card { box-shadow: 0 2px 20px rgba(13,43,107,0.08); }
+.shadow-card-hover { box-shadow: 0 8px 40px rgba(13,43,107,0.16); }
+.shadow-nav { box-shadow: 0 1px 0 rgba(13,43,107,0.08); }
