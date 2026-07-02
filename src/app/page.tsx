@@ -6,6 +6,7 @@ import TechStackSection from "@/components/home/TechStackSection";
 import ProductsSection from "@/components/home/ProductsSection";
 import ClientsStrip from "@/components/home/ClientsStrip";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
+import LatestBlogSection from "@/components/home/LatestBlogSection";
 import CtaSection from "@/components/home/CtaSection";
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function HomePage() {
       <ProductsSection />
       <ClientsStrip />
       <TestimonialsSection />
+      <LatestBlogSection />
       <CtaSection />
     </>
   );

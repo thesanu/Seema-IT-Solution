@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, ArrowLeft } from "lucide-react";
 import { SERVICES } from "@/data/services";
+import { COMPANY } from "@/lib/constants";
+import ServiceFaqAccordion from "@/components/services/ServiceFaqAccordion";
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sits.com";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -17,8 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = SERVICES.find((s) => s.slug === slug);
   if (!service) return { title: "Service Not Found" };
   return {
-    title: service.title,
-    description: service.shortDesc,
+    title: `${service.title} | ${service.keyword}`,
+    description: service.longDesc.slice(0, 155),
+    alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title: `${service.title} — ${COMPANY.name}`,
+      description: service.shortDesc,
+      url: `/services/${service.slug}`,
+      type: "website",
+    },
   };
 }
 
@@ -28,14 +39,51 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
 
   const others = SERVICES.filter((s) => s.slug !== slug).slice(0, 3);
+  const pageUrl = `${BASE_URL}/services/${service.slug}`;
+
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    serviceType: service.title,
+    description: service.longDesc,
+    provider: { "@id": `${BASE_URL}/#organization` },
+    areaServed: "IN",
+    url: pageUrl,
+  };
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: service.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${BASE_URL}/services` },
+      { "@type": "ListItem", position: 3, name: service.title, item: pageUrl },
+    ],
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+
       <section className="pt-32 pb-16 bg-brand-dark text-white">
         <div className="container-site">
           <Link href="/services" className="inline-flex items-center gap-2 text-white/50 hover:text-white text-sm mb-6 transition-colors">
             <ArrowLeft size={14} /> All Services
           </Link>
+          <span className="inline-block text-brand-accent text-sm font-semibold uppercase tracking-widest mb-3">{service.keyword}</span>
           <h1 className="font-display font-bold text-4xl sm:text-5xl mb-4">{service.title}</h1>
           <p className="text-white/70 text-xl max-w-2xl">{service.shortDesc}</p>
         </div>
@@ -46,10 +94,11 @@ export default async function ServicePage({ params }: Props) {
           <div className="grid lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2">
               <h2 className="font-display font-bold text-2xl text-brand-dark mb-5">Overview</h2>
-              <p className="text-brand-muted leading-relaxed text-lg mb-8">{service.longDesc}</p>
+              <p className="text-brand-muted leading-relaxed text-lg mb-6">{service.longDesc}</p>
+              <p className="text-brand-muted leading-relaxed text-lg mb-8">{service.secondaryDesc}</p>
 
               <h3 className="font-display font-semibold text-xl text-brand-dark mb-5">What&apos;s Included</h3>
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid sm:grid-cols-2 gap-3 mb-12">
                 {service.features.map((f) => (
                   <div key={f} className="flex items-center gap-3 bg-brand-bg rounded-xl px-4 py-3 border border-brand-border">
                     <CheckCircle2 size={16} className="text-brand-primary shrink-0" />
@@ -57,6 +106,9 @@ export default async function ServicePage({ params }: Props) {
                   </div>
                 ))}
               </div>
+
+              <h3 className="font-display font-semibold text-xl text-brand-dark mb-5">Frequently Asked Questions</h3>
+              <ServiceFaqAccordion faqs={service.faqs} />
             </div>
 
             {/* Sidebar */}

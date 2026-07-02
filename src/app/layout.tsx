@@ -59,6 +59,10 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   category: "technology",
+  verification: {
+    // Paste the content value from Google Search Console -> Settings -> Ownership verification -> HTML tag method
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
+  },
 };
 
 const organizationJsonLd = {
