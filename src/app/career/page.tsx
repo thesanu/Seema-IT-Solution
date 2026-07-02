@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { MapPin, Clock, Briefcase } from "lucide-react";
 import { JOBS } from "@/data/careers";
+import CareerForm from "@/components/career/CareerForm";
 
 export const metadata: Metadata = {
   title: "Career",
   description: "Join the Seema IT Solutions team — explore open positions in web development, software engineering, and digital marketing.",
+  alternates: { canonical: "/career" },
+  openGraph: { title: "Careers at Seema IT Solutions", description: "Join the Seema IT Solutions team — explore open positions in web development, software engineering, and digital marketing.", url: "/career", type: "website" },
 };
 
 export default function CareerPage() {
@@ -15,7 +18,7 @@ export default function CareerPage() {
           <span className="inline-block text-brand-accent text-sm font-semibold uppercase tracking-widest mb-3">Career</span>
           <h1 className="font-display font-bold text-4xl sm:text-5xl mb-4">Join Our Team</h1>
           <p className="text-white/70 text-xl max-w-2xl">
-            We're building something real. If you're passionate about technology and want to work on meaningful projects — let's talk.
+            We&apos;re building something real. If you&apos;re passionate about technology and want to work on meaningful projects — let&apos;s talk.
           </p>
         </div>
       </section>
@@ -63,76 +66,11 @@ export default function CareerPage() {
             <div className="text-center mb-8">
               <h2 className="font-display font-bold text-2xl text-brand-dark mb-2">Send Your CV</h2>
               <p className="text-brand-muted text-sm">
-                Don't see your role? Send your resume and we'll reach out if something fits.
+                Don&apos;t see your role? Send your resume and we&apos;ll reach out if something fits.
               </p>
             </div>
 
-            <form className="flex flex-col gap-5" action="mailto:support@sits.com" method="get" encType="text/plain">
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-sm font-semibold text-brand-dark mb-1.5">Full Name *</label>
-                  <input
-                    type="text"
-                    name="name"
-                    required
-                    placeholder="Your full name"
-                    className="w-full border border-brand-border rounded-xl px-4 py-3 text-sm text-brand-dark placeholder:text-brand-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-colors bg-brand-bg"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-brand-dark mb-1.5">Email *</label>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    placeholder="your@email.com"
-                    className="w-full border border-brand-border rounded-xl px-4 py-3 text-sm text-brand-dark placeholder:text-brand-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-colors bg-brand-bg"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-brand-dark mb-1.5">Phone</label>
-                <input
-                  type="tel"
-                  name="phone"
-                  placeholder="+91 XXXXX XXXXX"
-                  className="w-full border border-brand-border rounded-xl px-4 py-3 text-sm text-brand-dark placeholder:text-brand-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-colors bg-brand-bg"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-brand-dark mb-1.5">Position Applying For</label>
-                <select
-                  name="position"
-                  className="w-full border border-brand-border rounded-xl px-4 py-3 text-sm text-brand-dark focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-colors bg-brand-bg"
-                >
-                  <option value="">Select a position</option>
-                  {JOBS.map((job) => (
-                    <option key={job.id} value={job.title}>{job.title}</option>
-                  ))}
-                  <option value="Other">Other / General Application</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-brand-dark mb-1.5">Cover Note</label>
-                <textarea
-                  name="message"
-                  rows={4}
-                  placeholder="Tell us about yourself, your experience, and why you want to join Seema IT Solutions..."
-                  className="w-full border border-brand-border rounded-xl px-4 py-3 text-sm text-brand-dark placeholder:text-brand-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-colors resize-none bg-brand-bg"
-                />
-              </div>
-              <p className="text-brand-muted text-xs">
-                Please email your CV directly to{" "}
-                <a href="mailto:support@sits.com" className="text-brand-primary font-medium">support@sits.com</a>{" "}
-                with the subject line: <strong>Application — [Your Role]</strong>
-              </p>
-              <button
-                type="submit"
-                className="bg-brand-primary text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-brand-dark transition-colors w-full"
-              >
-                Submit Application
-              </button>
-            </form>
+            <CareerForm />
           </div>
         </div>
       </section>

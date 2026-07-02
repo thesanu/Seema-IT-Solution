@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { MapPin, Phone, Mail, MessageCircle, Clock } from "lucide-react";
 import { COMPANY } from "@/lib/constants";
+import ContactForm from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: "Get in touch with Seema IT Solutions — Muzaffarpur, Bihar. Call, email, or WhatsApp us for your project requirements.",
+  alternates: { canonical: "/contact" },
+  openGraph: { title: "Contact Seema IT Solutions", description: "Get in touch with Seema IT Solutions — Muzaffarpur, Bihar. Call, email, or WhatsApp us for your project requirements.", url: "/contact", type: "website" },
 };
 
 export default function ContactPage() {
@@ -13,9 +16,9 @@ export default function ContactPage() {
       <section className="pt-32 pb-16 bg-brand-dark text-white">
         <div className="container-site">
           <span className="inline-block text-brand-accent text-sm font-semibold uppercase tracking-widest mb-3">Contact</span>
-          <h1 className="font-display font-bold text-4xl sm:text-5xl mb-4">Let's Talk</h1>
+          <h1 className="font-display font-bold text-4xl sm:text-5xl mb-4">Let&apos;s Talk</h1>
           <p className="text-white/70 text-xl max-w-2xl">
-            Have a project in mind? We'd love to hear about it. Reach out and we'll get back to you within 24 hours.
+            Have a project in mind? We&apos;d love to hear about it. Reach out and we&apos;ll get back to you within 24 hours.
           </p>
         </div>
       </section>
@@ -86,76 +89,7 @@ export default function ContactPage() {
                 <h2 className="font-display font-bold text-2xl text-brand-dark mb-2">Send Us a Message</h2>
                 <p className="text-brand-muted text-sm mb-8">We typically respond within a few hours on business days.</p>
 
-                <form className="flex flex-col gap-5" action={`mailto:${COMPANY.email}`} method="get" encType="text/plain">
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-sm font-semibold text-brand-dark mb-1.5">Your Name *</label>
-                      <input
-                        type="text"
-                        name="name"
-                        required
-                        placeholder="Full name"
-                        className="w-full border border-brand-border rounded-xl px-4 py-3 text-sm text-brand-dark placeholder:text-brand-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-colors bg-brand-bg"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-semibold text-brand-dark mb-1.5">Email *</label>
-                      <input
-                        type="email"
-                        name="email"
-                        required
-                        placeholder="your@email.com"
-                        className="w-full border border-brand-border rounded-xl px-4 py-3 text-sm text-brand-dark placeholder:text-brand-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-colors bg-brand-bg"
-                      />
-                    </div>
-                  </div>
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-sm font-semibold text-brand-dark mb-1.5">Phone</label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        placeholder="+91 XXXXX XXXXX"
-                        className="w-full border border-brand-border rounded-xl px-4 py-3 text-sm text-brand-dark placeholder:text-brand-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-colors bg-brand-bg"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-semibold text-brand-dark mb-1.5">Service Needed</label>
-                      <select
-                        name="service"
-                        className="w-full border border-brand-border rounded-xl px-4 py-3 text-sm text-brand-dark focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-colors bg-brand-bg"
-                      >
-                        <option value="">Select a service</option>
-                        <option>Web Development</option>
-                        <option>Software Development</option>
-                        <option>Mobile App Development</option>
-                        <option>Digital Marketing</option>
-                        <option>Graphic Designing</option>
-                        <option>Domain & Hosting</option>
-                        <option>Bulk SMS</option>
-                        <option>Payment Gateway</option>
-                        <option>GST Filing</option>
-                        <option>Other</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-brand-dark mb-1.5">Project Details *</label>
-                    <textarea
-                      name="message"
-                      rows={5}
-                      required
-                      placeholder="Tell us about your project — what you need, your timeline, and any specific requirements..."
-                      className="w-full border border-brand-border rounded-xl px-4 py-3 text-sm text-brand-dark placeholder:text-brand-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-colors resize-none bg-brand-bg"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="bg-brand-primary text-white py-4 rounded-xl font-semibold hover:bg-brand-dark transition-colors w-full text-sm shadow-lg shadow-brand-primary/20"
-                  >
-                    Send Message
-                  </button>
-                </form>
+                <ContactForm />
               </div>
             </div>
           </div>

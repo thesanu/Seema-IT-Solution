@@ -1,4 +1,9 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { CheckCircle2, Zap, HeartHandshake, Clock } from "lucide-react";
+import { Reveal, RevealStagger, RevealItem } from "@/components/motion/Reveal";
+import { AnimatedCounter } from "@/components/motion/AnimatedCounter";
 
 const stats = [
   { value: "3+", label: "Projects Delivered" },
@@ -30,29 +35,39 @@ const reasons = [
   },
 ];
 
+const processSteps = [
+  { step: "01", title: "Discovery & Planning", desc: "We understand your business, goals, and constraints before writing a single line." },
+  { step: "02", title: "Design & Architecture", desc: "System design, UI wireframes, and tech stack selection tailored to your needs." },
+  { step: "03", title: "Development & Testing", desc: "Agile sprints with regular demos, code reviews, and QA at every stage." },
+  { step: "04", title: "Deployment & Support", desc: "Production deployment with monitoring, documentation, and ongoing support." },
+];
+
 export default function WhyUsSection() {
   return (
     <>
       {/* Stats Bar */}
-      <section className="bg-brand-primary py-14">
+      <section className="bg-brand-primary py-14 overflow-hidden">
         <div className="container-site">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <RevealStagger className="grid grid-cols-2 lg:grid-cols-4 gap-8" stagger={0.12}>
             {stats.map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="font-display font-bold text-4xl lg:text-5xl text-white mb-1">{stat.value}</div>
+              <RevealItem key={stat.label} className="text-center">
+                <AnimatedCounter
+                  value={stat.value}
+                  className="font-display font-bold text-4xl lg:text-5xl text-white mb-1 block"
+                />
                 <div className="text-white/70 text-sm font-medium">{stat.label}</div>
-              </div>
+              </RevealItem>
             ))}
-          </div>
+          </RevealStagger>
         </div>
       </section>
 
       {/* Why Us */}
-      <section className="section-pad bg-brand-bg">
+      <section className="section-pad bg-brand-bg overflow-hidden">
         <div className="container-site">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left */}
-            <div>
+            <Reveal direction="right">
               <span className="inline-block text-brand-primary text-sm font-semibold uppercase tracking-widest mb-3">Why Choose Us</span>
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-brand-dark mb-5 leading-tight">
                 We Build Software.<br />You Build Your Business.
@@ -60,44 +75,60 @@ export default function WhyUsSection() {
               <p className="text-brand-muted text-lg leading-relaxed mb-8">
                 Seema IT Solutions is a focused team of developers, designers, and marketers based in Muzaffarpur, Bihar. We work with small businesses and enterprises to deliver digital products that actually solve problems — not just look good.
               </p>
-              <div className="flex flex-col gap-4">
+              <RevealStagger className="flex flex-col gap-4" stagger={0.1}>
                 {reasons.map((r) => (
-                  <div key={r.title} className="flex gap-4 items-start">
-                    <div className="w-10 h-10 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center shrink-0">
+                  <RevealItem key={r.title} direction="up" className="flex gap-4 items-start group">
+                    <motion.div
+                      whileHover={{ rotate: 8, scale: 1.08 }}
+                      className="w-10 h-10 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center shrink-0"
+                    >
                       {r.icon}
-                    </div>
+                    </motion.div>
                     <div>
                       <h4 className="font-display font-semibold text-brand-dark mb-1">{r.title}</h4>
                       <p className="text-brand-muted text-sm leading-relaxed">{r.desc}</p>
                     </div>
-                  </div>
+                  </RevealItem>
                 ))}
-              </div>
-            </div>
+              </RevealStagger>
+            </Reveal>
 
             {/* Right — Visual */}
-            <div className="relative hidden lg:block">
-              <div className="bg-white rounded-3xl p-8 shadow-card border border-brand-border">
+            <Reveal direction="left" className="relative hidden lg:block" delay={0.15}>
+              <motion.div
+                whileHover={{ y: -4 }}
+                className="bg-white rounded-3xl p-8 shadow-card border border-brand-border"
+              >
                 <div className="text-brand-primary font-display font-bold text-sm uppercase tracking-wider mb-6">Our Process</div>
-                {[
-                  { step: "01", title: "Discovery & Planning", desc: "We understand your business, goals, and constraints before writing a single line." },
-                  { step: "02", title: "Design & Architecture", desc: "System design, UI wireframes, and tech stack selection tailored to your needs." },
-                  { step: "03", title: "Development & Testing", desc: "Agile sprints with regular demos, code reviews, and QA at every stage." },
-                  { step: "04", title: "Deployment & Support", desc: "Production deployment with monitoring, documentation, and ongoing support." },
-                ].map((item, i) => (
-                  <div key={item.step} className={`flex gap-4 ${i < 3 ? "mb-6 pb-6 border-b border-brand-border" : ""}`}>
+                {processSteps.map((item, i) => (
+                  <motion.div
+                    key={item.step}
+                    initial={{ opacity: 0, x: 16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ delay: i * 0.12, duration: 0.5 }}
+                    className={`flex gap-4 ${i < 3 ? "mb-6 pb-6 border-b border-brand-border" : ""}`}
+                  >
                     <span className="font-display font-bold text-2xl text-brand-primary/20 shrink-0 w-8">{item.step}</span>
                     <div>
                       <h4 className="font-semibold text-brand-dark text-sm mb-1">{item.title}</h4>
                       <p className="text-brand-muted text-xs leading-relaxed">{item.desc}</p>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
+              </motion.div>
               {/* Decorative */}
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 rounded-3xl bg-brand-primary/10 -z-10" />
-              <div className="absolute -top-6 -left-6 w-24 h-24 rounded-3xl bg-brand-accent/10 -z-10" />
-            </div>
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -bottom-6 -right-6 w-32 h-32 rounded-3xl bg-brand-primary/10 -z-10"
+              />
+              <motion.div
+                animate={{ y: [0, 10, 0] }}
+                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                className="absolute -top-6 -left-6 w-24 h-24 rounded-3xl bg-brand-accent/10 -z-10"
+              />
+            </Reveal>
           </div>
         </div>
       </section>

@@ -6,7 +6,7 @@ export const COMPANY = {
   employees: "0–50",
   address: "Nawal Kishor Nagar Khabra, Muzaffarpur, Bihar — 843113",
   phone: "+91 8340718625",
-  email: "support@sits.com",
+  email: "ashutosh.maxxis@gmail.com",
   whatsapp: "918340718625",
   social: {
     facebook: "#",

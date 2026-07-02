@@ -1,0 +1,13 @@
+{
+  "name": "Seema IT Solutions",
+  "short_name": "SITS",
+  "description": "Professional IT company in Muzaffarpur, Bihar offering web development, custom software, mobile apps, and digital marketing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F7FF",
+  "theme_color": "#1565C0",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

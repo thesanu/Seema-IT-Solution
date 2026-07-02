@@ -6,6 +6,8 @@ import { PRODUCTS } from "@/data/products";
 export const metadata: Metadata = {
   title: "Products",
   description: "Explore software products built by Seema IT Solutions — ERP systems, inventory applications, and web platforms.",
+  alternates: { canonical: "/products" },
+  openGraph: { title: "Software Products by Seema IT Solutions", description: "Explore software products built by Seema IT Solutions — ERP systems, inventory applications, and web platforms.", url: "/products", type: "website" },
 };
 
 const typeIcon: Record<string, React.ReactNode> = {
@@ -25,7 +27,7 @@ export default function ProductsPage() {
       <section className="pt-32 pb-16 bg-brand-dark text-white">
         <div className="container-site">
           <span className="inline-block text-brand-accent text-sm font-semibold uppercase tracking-widest mb-3">Products</span>
-          <h1 className="font-display font-bold text-4xl sm:text-5xl mb-4">Software We've Built</h1>
+          <h1 className="font-display font-bold text-4xl sm:text-5xl mb-4">Software We&apos;ve Built</h1>
           <p className="text-white/70 text-xl max-w-2xl">
             Real products delivering real value — from desktop ERP systems to modern web platforms.
           </p>

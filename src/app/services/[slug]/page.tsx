@@ -48,7 +48,7 @@ export default async function ServicePage({ params }: Props) {
               <h2 className="font-display font-bold text-2xl text-brand-dark mb-5">Overview</h2>
               <p className="text-brand-muted leading-relaxed text-lg mb-8">{service.longDesc}</p>
 
-              <h3 className="font-display font-semibold text-xl text-brand-dark mb-5">What's Included</h3>
+              <h3 className="font-display font-semibold text-xl text-brand-dark mb-5">What&apos;s Included</h3>
               <div className="grid sm:grid-cols-2 gap-3">
                 {service.features.map((f) => (
                   <div key={f} className="flex items-center gap-3 bg-brand-bg rounded-xl px-4 py-3 border border-brand-border">

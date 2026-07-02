@@ -6,6 +6,8 @@ import { SERVICES } from "@/data/services";
 export const metadata: Metadata = {
   title: "Services",
   description: "Explore all services offered by Seema IT Solutions — web development, software, mobile apps, digital marketing, GST filing, and more.",
+  alternates: { canonical: "/services" },
+  openGraph: { title: "IT Services in Muzaffarpur, Bihar", description: "Explore all services offered by Seema IT Solutions — web development, software, mobile apps, digital marketing, GST filing, and more.", url: "/services", type: "website" },
 };
 
 const iconMap: Record<string, React.ReactNode> = {

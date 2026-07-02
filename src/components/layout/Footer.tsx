@@ -26,7 +26,7 @@ export default function Footer() {
         <div className="container-site py-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="font-display font-bold text-2xl mb-1">Ready to build something great?</h3>
-            <p className="text-white/60 text-sm">Let's talk about your project — no commitment, just clarity.</p>
+            <p className="text-white/60 text-sm">Let&apos;s talk about your project — no commitment, just clarity.</p>
           </div>
           <div className="flex gap-3 shrink-0">
             <Link

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Target, Eye, Users, Award } from "lucide-react";
+import { Target, Eye, Users } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
     "Learn about Seema IT Solutions — a professional IT company based in Muzaffarpur, Bihar, delivering web, software, and digital services since 2026.",
+  alternates: { canonical: "/about" },
+  openGraph: { title: "About Seema IT Solutions", description: "Learn about Seema IT Solutions — a professional IT company based in Muzaffarpur, Bihar, delivering web, software, and digital services since 2026.", url: "/about", type: "website" },
 };
 
 const milestones = [

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description: "Terms and Conditions for Seema IT Solutions.",
+  alternates: { canonical: "/terms" },
+  openGraph: { title: "Terms & Conditions", description: "Terms and Conditions for Seema IT Solutions.", url: "/terms", type: "website" },
 };
 
 export default function TermsPage() {
