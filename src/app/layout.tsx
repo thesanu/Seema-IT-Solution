@@ -85,7 +85,7 @@ const organizationJsonLd = {
     addressCountry: "IN",
   },
   telephone: "+91-8340718625",
-  email: "ashutosh.maxxis@gmail.com",
+  email: "theashutoshsanu@gmail.com",
   priceRange: "$$",
   sameAs: [],
   areaServed: "IN",
